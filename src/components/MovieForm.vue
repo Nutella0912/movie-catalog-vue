@@ -47,6 +47,7 @@
   </div>
 </template>
 
+
 <script setup>
 import { ref, watch } from 'vue'
 import { addMovie, updateMovie } from '../utils/api'
