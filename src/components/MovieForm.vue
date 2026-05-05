@@ -83,6 +83,11 @@ const submit = async () => {
       ? await updateMovie(props.movie._id, form.value)
       : await addMovie(form.value)
 
+
+    const movieData = result.movie || result
+
+    console.log("Saved movie:", movieData)
+
     if (result.message?.toLowerCase().includes('failed') || result.error) {
       error.value = result.message || 'Something went wrong.'
     } else {

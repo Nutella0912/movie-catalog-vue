@@ -24,6 +24,7 @@
     </div>
 
     <div v-else class="movies-grid">
+      <!-- Ensure MovieCard.vue uses movie.trailerUrl exactly -->
       <MovieCard v-for="movie in filtered" :key="movie._id" :movie="movie" />
     </div>
   </div>
@@ -46,34 +47,22 @@ const filtered = computed(() => {
     (m) =>
       m.title?.toLowerCase().includes(q) ||
       m.director?.toLowerCase().includes(q) ||
-      m.genre?.toLowerCase().includes(q)
+      m.genre?.toLowerCase().includes(q) ||
+      m.year?.toString().includes(q) // Added year search for better UX
   )
 })
 
 onMounted(async () => {
   try {
     const data = await getMovies()
+    // DEBUG: Check your browser console to see if trailerUrl exists here
+    console.log("Movies received from API:", data.movies) 
     movies.value = data.movies || []
-  } catch {
+  } catch (err) {
+    console.error("Fetch error:", err)
     error.value = 'Failed to load movies. Please try again.'
   } finally {
     loading.value = false
   }
 })
 </script>
-
-<style scoped>
-.catalog-toolbar {
-  margin-bottom: 2rem;
-}
-
-.search-input {
-  max-width: 400px;
-}
-
-.movies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-}
-</style>
